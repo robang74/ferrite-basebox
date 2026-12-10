@@ -1,2 +1,50 @@
-# ferrite-basebox
-Ferrite is a rust kernel and this project aims to build a basic system on it
+## ferrite basebox
+
+`(c)` 2026, Roberto A. Foglietta <roberto.foglietta@gmail.com>, text published under CC BY-NC-ND 4.0
+
+- &nbsp;Click on the button to know how to &nbsp;[![Sponsor me](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ff69b4?style=flat&logo=github)](https://github.com/sponsors/robang74)&nbsp; this project and get in touch with me.
+
+---
+
+Ferrite is a rust kernel and this project aims to build a basic system on it. This repo started after the [attempt](https://github.com/lxe/ferrite/pull/9) of integrating a build procedure in the original project, and it is based on the related [fork](https://github.com/robang74/ferrite/tree/merged)'s `merged` branch. Sources and documentation are distributed under different licensing terms.
+
+```
+Booting from ROM..ram: 0x100000-0x200000
+ram: 0x4c2000-0x3dcf000
+ram: 0x3fd8000-0x3fdf000
+ferrite: smp: 2/2 CPUs online 
+(0 P-core, 0 E-core, 2 uniform, mwait=false)
+pci: 0000:00:00.0 8086:29c0 class 060000
+pci: 0000:00:01.0 1234:1111 class 030000
+pci: 0000:00:02.0 8086:10d3 class 020000
+pci: 0000:00:1f.0 8086:2918 class 060100
+pci: 0000:00:1f.2 8086:2922 class 010601
+pci: 0000:00:1f.3 8086:2930 class 0c0500
+pci: 6 devices enumerated (ECAM 0xb0000000)
+ferrite: 63 MiB RAM (56 MiB free), TSC 1895 MHz, 2 CPU(s), 
+cmdline 'mitigations=off nokaslr audit=0 console=ttyS0 quiet'
+fb0: bochs-vbe 1280x800x32 stride=5120 at 0xfd000000 (3 MiB)
+ferrite: [1/5] DISPLAY & HARDWARE PROBE
+drm: /dev/dri/card0 -> simpledrm 1280x800@120Hz 
+(6 modes) on 0000:00:01.0
+ferrite: [2/5] STORAGE, USB, NETWORK & AUDIO
+ferrite: [3/5] ROOT FILESYSTEM
+ferrite: initramfs: 30 entries
+ferrite: [5/5] USERSPACE
+
+       ___  ___  __   __  . ___  ___
+      |__  |__  |__) |__) |  |  |__
+_____ |    |___ |  \ |  \ |  |  |___ _____
+
+Run /init exec /linuxrc, 'halt -f' to exit
+
+From kernel start to now at 0.03s, on:
+1: Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz
+2: Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz
+
+BusyBox v1.36.1 (Ubuntu 1:1.36.1-6ubuntu3.1) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+root@rafbox:~# uname -ar
+Linux rafbox 7.3.6-ferrite #1 SMP PREEMPT_DYNAMIC ferrite x86_64 GNU/Linux
+```
