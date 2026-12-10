@@ -1,0 +1,133 @@
+#
+# (c) 2026, Roberto A. Foglietta <roberto.foglietta@gmail.com>, MIT license
+#
+# Build a small initramfs suitable for booting w/ Ferrite
+
+name: Build a basebox for Ferrite
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish a public GitHub release"
+        required: false
+        default: false
+        type: boolean
+      release_tag:
+        description: "Optional release tag; defaults to UTC date and short commit hash"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      release_tag: ${{ steps.meta.outputs.release_tag }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Determine release tag
+        id: meta
+        env:
+          RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
+        run: |
+          short_sha="${GITHUB_SHA::8}"
+          if [[ "$RELEASE_TAG_INPUT" != "" ]]; then
+            release_tag="$RELEASE_TAG_INPUT"
+          else
+            release_tag="$(git tag --points-at "$GITHUB_SHA" --list 'v*' | sort -V | tail -n1)"
+            if [[ -z "$release_tag" ]]; then
+              release_tag="$(date -u +%Y%m%d)-${short_sha}"
+            fi
+          fi
+          if ! git check-ref-format "refs/tags/$release_tag"; then
+            echo "Invalid release tag: $release_tag" >&2
+            exit 1
+          fi
+          echo "Selected release tag: $release_tag"
+          echo "release_tag=$release_tag" >> "$GITHUB_OUTPUT"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes busybox-static cpio lld
+
+      - name: Set up pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          components: rust-src, llvm-tools
+          targets: x86_64-unknown-none
+
+      - name: Cache Rust dependencies and build outputs
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+          cache-on-failure: true
+
+      - name: Build release kernel
+        run: cargo build --release
+
+      - name: Verify and stage release kernel
+        run: |
+          mkdir -p dist/
+          kernel=target/x86_64-unknown-none/release/ferrite
+          test -f "$kernel" && cp "$kernel" dist/ferrite
+          strip -s dist/ferrite ||:
+          chmod +x dist/ferrite
+          file dist/ferrite
+
+      - name: Create a bootable initramfs and release files
+        run: |
+          mkdir -p dist
+          txt="LICENSE.txt README.txt"
+          cat LICENSE > dist/LICENSE.txt
+          cat scripts/cpio/release.txt > dist/README.txt
+          bash scripts/cpio/mkcpio.sh dist/initramfs.cpio
+          targets="$txt ferrite initramfs.cpio"
+          (cd dist && sha1sum $targets > SHA1SUM.txt)
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: ferrite-${{ steps.meta.outputs.release_tag }}-x86_64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    if: ${{ inputs.publish_release }}
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ferrite-${{ needs.build.outputs.release_tag }}-x86_64
+          path: dist
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          target_commitish: ${{ github.sha }}
+          tag_name: ${{ needs.build.outputs.release_tag }}
+          name: Ferrite ${{ needs.build.outputs.release_tag }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          make_latest: true
+          files: |
+            dist/ferrite
+            dist/initramfs.cpio
+            dist/SHA1SUM.txt
+            dist/LICENSE.txt
+            dist/README.txt
