@@ -1,0 +1,4 @@
+[submodule "ferrite"]
+	path = ferrite
+	url = https://github.com/robang74/ferrite.git
+	branch = master
