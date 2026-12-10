@@ -4,9 +4,19 @@
 
 - &nbsp;Click on the button to know how to &nbsp;[![Sponsor me](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ff69b4?style=flat&logo=github)](https://github.com/sponsors/robang74)&nbsp; this project and get in touch with me.
 
+Ferrite is a rust kernel and this project aims to build a basic system on it. This repo started after the [attempt](https://github.com/lxe/ferrite/pull/9) of integrating a build procedure in the original project, and it is based on the related [fork](https://github.com/robang74/ferrite/tree/merged)'s `merged` branch.
+
+- **Note**: building YML and sources and documentation are distributed under different licensing terms.
+
 ---
 
-Ferrite is a rust kernel and this project aims to build a basic system on it. This repo started after the [attempt](https://github.com/lxe/ferrite/pull/9) of integrating a build procedure in the original project, and it is based on the related [fork](https://github.com/robang74/ferrite/tree/merged)'s `merged` branch. Sources and documentation are distributed under different licensing terms.
+### Quick Boot Test
+
+After having downloaded the basebox package and extracted into a directory, in that directory, command on a Linux console:
+
+- `sh README.txt`
+
+The following is an example of the expected result :
 
 ```
 SeaBIOS (version 1.15.0-1)
@@ -54,6 +64,10 @@ Mem:          65404     10308     55096       0           0       55096
 -/+ buffers/cache:      10308     55096
 Swap:             0         0         0
 ```
+
+---
+
+### Simple comparison
 
 Despite current Ferrite kernel supports compression for `initramfs.cpio`, it slowdown the boot time (as expected) compared using the plain files (easier and faster to edit), the new readings are between 60-70 ms (adequate for that file sizes) from the initial 40-50 ms. Also RAM consumption increases using compression.
 
