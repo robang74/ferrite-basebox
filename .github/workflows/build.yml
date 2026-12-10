@@ -133,8 +133,8 @@ jobs:
           fail_on_unmatched_files: true
           make_latest: true
           files: |
-            ferrite/dist/ferrite
-            ferrite/dist/initramfs.cpio
-            ferrite/dist/SHA1SUM.txt
-            ferrite/dist/LICENSE.txt
-            ferrite/dist/README.txt
+            dist/ferrite
+            dist/initramfs.cpio
+            dist/SHA1SUM.txt
+            dist/LICENSE.txt
+            dist/README.txt
