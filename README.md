@@ -12,9 +12,11 @@ Ferrite is a rust kernel and this project aims to build a basic system on it. Th
 
 ### Quick Boot Test
 
-After having downloaded the basebox package and extracted into a directory, in that directory, command on a Linux console:
+Fork the repository, activate the GitHub Actions, and build your own basebox. Download and extract the artifact package, in that directory in Linux console, command:
 
 - `sh README.txt`
+
+Alternatively, create a directory, browse the [Releases](https://github.com/robang74/ferrite-basebox/releases) section, download the pre-built files from the last release available in that directory and execute as above.
 
 The following is an example of the expected result :
 
