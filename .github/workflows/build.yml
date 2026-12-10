@@ -32,6 +32,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          submodules: true
 
       - name: Determine release tag
         id: meta
@@ -73,10 +74,15 @@ jobs:
           cache-on-failure: true
 
       - name: Build release kernel
-        run: cargo build --release
+        run: |
+          rm -rf ferrite/scripts/cpio
+          cp -arf cpio ferrite/scripts
+          cd ferrite
+          cargo build --release
 
       - name: Verify and stage release kernel
         run: |
+          cd ferrite
           mkdir -p dist/
           kernel=target/x86_64-unknown-none/release/ferrite
           test -f "$kernel" && cp "$kernel" dist/ferrite
@@ -86,6 +92,7 @@ jobs:
 
       - name: Create a bootable initramfs and release files
         run: |
+          cd ferrite
           mkdir -p dist
           txt="LICENSE.txt README.txt"
           cat LICENSE > dist/LICENSE.txt
@@ -98,7 +105,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ferrite-${{ steps.meta.outputs.release_tag }}-x86_64
-          path: dist/*
+          path: ferrite/dist/*
           if-no-files-found: error
           retention-days: 14
 
@@ -126,8 +133,8 @@ jobs:
           fail_on_unmatched_files: true
           make_latest: true
           files: |
-            dist/ferrite
-            dist/initramfs.cpio
-            dist/SHA1SUM.txt
-            dist/LICENSE.txt
-            dist/README.txt
+            ferrite/dist/ferrite
+            ferrite/dist/initramfs.cpio
+            ferrite/dist/SHA1SUM.txt
+            ferrite/dist/LICENSE.txt
+            ferrite/dist/README.txt
