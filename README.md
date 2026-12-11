@@ -6,7 +6,9 @@
 
 Ferrite is a rust kernel and this project aims to build a basic system on it. This repo started after the [attempt](https://github.com/lxe/ferrite/pull/9) of integrating a build procedure in the original project, and it is based on the related [fork](https://github.com/robang74/ferrite/tree/merged)'s `merged` branch.
 
-- **Note**: building YML and sources and documentation are distributed under different licensing terms.
+> [!NOTE]
+> 
+> **Note**: building YML, sources, documentation and various components are distributed under different licensing terms, as usual for a distribution, even those which are minimalistic. Who are concerned or interested in, are invited to check the [Licensing](#licensing) section.
 
 ---
 
