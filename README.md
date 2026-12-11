@@ -4,7 +4,11 @@
 
 - &nbsp;Click on the button to know how to &nbsp;[![Sponsor me](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ff69b4?style=flat&logo=github)](https://github.com/sponsors/robang74)&nbsp; this project and get in touch with me.
 
-Ferrite is a rust kernel and this project aims to build a basic system on it. This repo started after the [attempt](https://github.com/lxe/ferrite/pull/9) of integrating a build procedure in the original project, and it is based on the related [fork](https://github.com/robang74/ferrite/tree/merged)'s `merged` branch.
+---
+
+### Introduction
+
+**Ferrite** is a rust kernel and this project aims to build a basic system on it. This repo started after the [attempt](https://github.com/lxe/ferrite/pull/9) of integrating a build procedure in the original project, and it is based on the related [fork](https://github.com/robang74/ferrite/tree/merged)'s `merged` branch.
 
 > [!NOTE]
 > 
