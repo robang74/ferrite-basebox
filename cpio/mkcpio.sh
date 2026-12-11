@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# (c) 2026, Roberto A. Foglietta <roberto.foglietta@gmail.com>, MIT license
+# (c) 2026, Roberto A. Foglietta <roberto.foglietta@gmail.com>, GPLv3 license
 #
 # Build a small initramfs suitable for booting w/ Ferrite
 # Configuration imported from github.com/robang74/uchaosys
