@@ -10,6 +10,8 @@
 
 **Ferrite** is a rust kernel and this project aims to build a basic system on it. This repo started after the [attempt](https://github.com/lxe/ferrite/pull/9) of integrating a build procedure in the original project, and it is based on the related [fork](https://github.com/robang74/ferrite/tree/merged)'s `merged` branch.
 
+- Ferrite **basebox** distribution artifacts and sources are available in [Releases](https://github.com/robang74/ferrite-basebox/releases) for download.
+
 > [!NOTE]
 > 
 > **Note**: building YML, sources, documentation and various components are distributed under different licensing terms, as usual for a distribution, even those which are minimalistic. Who are concerned or interested in, are invited to check the [Licensing](#licensing) section.
@@ -22,7 +24,7 @@ Fork the repository, activate the GitHub Actions, and build your own basebox. Do
 
 - `sh README.txt`
 
-Alternatively, create a directory, browse the [Releases](https://github.com/robang74/ferrite-basebox/releases) section, download the pre-built files from the last release available in that directory and execute as above.
+Alternatively, create a directory, browse this GitHub repoistory to the [Releases](https://github.com/robang74/ferrite-basebox/releases) section, download the pre-built files from the last release available in that directory and execute as above.
 
 The following is an example of the expected result :
 
