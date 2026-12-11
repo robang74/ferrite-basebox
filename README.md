@@ -12,6 +12,12 @@
 
 - Ferrite **basebox** distribution artifacts and sources are available in [Releases](https://github.com/robang74/ferrite-basebox/releases) for download.
 
+```
+ [ UEFI ] --> [ Kernel ] --> [ initramfs ] --> [ rootfs ] --> [ home/data ]
+              |                          |
+              |     Ferrite basebox      |
+```
+
 > [!NOTE]
 > 
 > **Note**: building YML, sources, documentation and various components are distributed under different licensing terms, as usual for a distribution, even those which are minimalistic. Who are concerned or interested in, are invited to check the [Licensing](#licensing) section.
