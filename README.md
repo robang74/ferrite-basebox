@@ -74,3 +74,11 @@ Swap:             0         0         0
 Despite current Ferrite kernel supports compression for `initramfs.cpio`, it slowdown the boot time (as expected) compared using the plain files (easier and faster to edit), the new readings are between 60-70 ms (adequate for that file sizes) from the initial 40-50 ms. Also RAM consumption increases using compression.
 
 The whole system `ferrite` + `initramfs.cpio` size is 4MB and 2MB compressed. Despite the size is comparable with a `virtio` minimal Linux embedded system (e.g. [uChaoSys](https://github.com/robang74/uchaosys) Linux 5.15.2xx LTS), it takes between 2x and 3x times the memory, at boot completion. Anyway, since Ferrite (derived from Linux 7.3.6) is still under early and heavy development, a more precise comparison is premature, and a rough one, sufficient.
+
+---
+
+### Licensing
+
+The licensing policy isn't specifically oriented in favor of a license rather than others. In fact, documentation is shared under Creative Commons terms, the building system under GPLv3, while the initramfs is a composition of components each of them with its own license varying from MIT to GPLv2. Which should not surprise because many integration projects are facing the same variety and even more.
+
+The GPLv3 has been [chose](https://github.com/lxe/ferrite/issues/6#issuecomment-7556201847) to protect the building system because it is the most restrictive of all those included. Therefore, whoever complies with GPLv3 is granted to be fine with all the others. Conversely, whoever prefers not to comply, they have to investigate each single component licensing terms. GitHub supports GPLv3 over GPLv2, for example.
