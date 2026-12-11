@@ -29,12 +29,8 @@ Alternatively, create a directory, browse this GitHub repoistory to the [Release
 The following is an example of the expected result :
 
 ```
-SeaBIOS (version 1.15.0-1)
-
-iPXE (https://ipxe.org) 00:02.0 CA00 PCI2.10 PnP PMM+03F8AFD0+03ECAFD0 CA00
-                                                                               
 Booting from ROM..ram: 0x100000-0x200000
-ram: 0x4d6000-0x3dcf000
+ram: 0x502000-0x3d82000
 ram: 0x3fd8000-0x3fdf000
 ferrite: smp: 2/2 CPUs online (0 P-core, 0 E-core, 2 uniform, mwait=false)
 pci: 0000:00:00.0 8086:29c0 class 060000
@@ -44,35 +40,37 @@ pci: 0000:00:1f.0 8086:2918 class 060100
 pci: 0000:00:1f.2 8086:2922 class 010601
 pci: 0000:00:1f.3 8086:2930 class 0c0500
 pci: 6 devices enumerated (ECAM 0xb0000000)
-ferrite: 63 MiB RAM (56 MiB free), TSC 1895 MHz, 2 CPU(s),
-cmdline 'mitigations=off nokaslr audit=0 console=ttyS0 quiet panic='
+ferrite: 63 MiB RAM (56 MiB free), TSC 1895 MHz, 2 CPU(s)
+cmdline: mitigations=off nokaslr audit=0 quiet panic=-1 wakawaka console=ttyS0
 fb0: bochs-vbe 1280x800x32 stride=5120 at 0xfd000000 (3 MiB)
 ferrite: [1/5] DISPLAY & HARDWARE PROBE
 drm: /dev/dri/card0 -> simpledrm 1280x800@120Hz (6 modes) on 0000:00:01.0
 ferrite: [2/5] STORAGE, USB, NETWORK & AUDIO
 ferrite: [3/5] ROOT FILESYSTEM
-ferrite: initramfs: 29 entries
+ferrite: initramfs: decompressed gzip 2446926 -> 5485056 bytes
+ferrite: initramfs: 31 entries
 ferrite: [5/5] USERSPACE
 
        ___  ___  __   __  . ___  ___
       |__  |__  |__) |__) |  |  |__
 _____ |    |___ |  \ |  \ |  |  |___ _____
 
-Linux 7.3.6-ferrite #1 SMP PREEMPT_DYNAMIC 3187a5a
-Run /init exec /linuxrc, 'halt -f' or 'qq' to exit
-
-From kernel start to now at 51 ms, on:
+From kernel start to now at 73 ms, on:
 1: Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz
 2: Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz
+
+Linux 7.3.6-ferrite #1 SMP PREEMPT_DYNAMIC 0b77457
+Run /init exec /linuxrc, 'halt -f' or 'qq' to exit
 
 BusyBox v1.36.1 (Ubuntu 1:1.36.1-6ubuntu3.1) built-in shell (ash)
 Enter 'help' for a list of built-in commands.
 
-root@rafbox:~# free -k
-              total      used      free  shared  buff/cache   available
-Mem:          65404     10308     55096       0           0       55096
--/+ buffers/cache:      10308     55096
-Swap:             0         0         0
+root@rafbox:~# free
+              total        used        free      shared  buff/cache   available
+Mem:          65404       14116       51288           0           0       51284
+-/+ buffers/cache:        14116       51288
+Swap:             0           0           0
+root@rafbox:~# 
 ```
 
 ---
