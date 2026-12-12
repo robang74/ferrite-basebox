@@ -4,13 +4,15 @@
 
 - &nbsp;Click on the button to know how to &nbsp;[![Sponsor me](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ff69b4?style=flat&logo=github)](https://github.com/sponsors/robang74)&nbsp; this project and get in touch with me.
 
+- Ferrite **basebox** distribution artifacts and sources are available in [Releases](https://github.com/robang74/ferrite-basebox/releases) for download.
+
 ---
 
 ### Introduction
 
-**Ferrite** is a rust kernel and this project aims to build a basic system on it. This repo started after the [attempt](https://github.com/lxe/ferrite/pull/9) of integrating a build procedure in the original project, and it is based on the related [fork](https://github.com/robang74/ferrite/tree/merged)'s `merged` branch.
+**Ferrite** is a standalone `#![no_std]` x86_64 operating system kernel written in Rust (which includes UEFI loader and vDSO) that implements the Linux userspace ABI directly.
 
-- Ferrite **basebox** distribution artifacts and sources are available in [Releases](https://github.com/robang74/ferrite-basebox/releases) for download.
+Ferrite **basebox** aims to build a basic system on it. This project started after the [attempt](https://github.com/lxe/ferrite/pull/9) of integrating a build procedure in the original project, and it is based on the related [fork](https://github.com/robang74/ferrite/tree/merged)'s `merged` branch.
 
 ![schematic](docs/what-ferrite-basebox-provides.png)
 
@@ -30,7 +32,7 @@ Alternatively, create a directory, browse this GitHub repoistory to the [Release
 
 The following is an example of the expected result :
 
-```
+```console
 Booting from ROM..ram: 0x100000-0x200000
 ram: 0x502000-0x3d82000
 ram: 0x3fd8000-0x3fdf000
