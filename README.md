@@ -30,6 +30,27 @@ Fork the repository, activate the GitHub Actions, and build your own basebox. Do
 
 Alternatively, create a directory, browse this GitHub repoistory to the [Releases](https://github.com/robang74/ferrite-basebox/releases) section, download the pre-built files from the last release available in that directory and execute as above.
 
+```text
+# Extraction for modifications:
+#
+  mkdir -p cpio && cd cpio && cpio -idmv < ../initramfs.cpio
+#
+# make your changes and repackaging
+#
+  find . -print0 | cpio --null -o -H newc --owner=0:0 --quiet > ../initramfs.cpio
+  cd ..
+#
+# Run with QEMU (requires qemu-system-x86_64):
+#
+  qemu-system-x86_64 -enable-kvm -machine q35 -m 64M -smp 2 \
+    -kernel ferrite -initrd initramfs.cpio -cpu host,+invtsc \
+    -nographic -display none -monitor none -serial mon:stdio -no-reboot \
+    -append 'mitigations=off nokaslr audit=0 console=ttyS0 quiet panic=-1'
+#
+# The kernel targets x86-64-v3 hardware. Exit with `CTRL-C` or `halt -f`.
+# This is an experimental research operating system, not intended for production.
+```
+
 The following is an example of the expected result :
 
 ```console
