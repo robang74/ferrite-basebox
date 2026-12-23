@@ -42,8 +42,7 @@ printf "\e[?7h"
   echo
   uname -ar | cut -d' ' -f 1,3-6,8
   printf "Run /init exec /linuxrc, 'halt -f' or 'qq' to exit"
-  busybox | grep -q "v1\.36" || printf "\n\n%s\n%s\n" \
-    "$(busybox | grep -e 'v1\.38\.[0-9]')"
+  busybox | grep -q v1.36 || printf "\n\n"
 } 2>/dev/null
 
 exec <>/dev/console >&0 2>&1 /linuxrc
